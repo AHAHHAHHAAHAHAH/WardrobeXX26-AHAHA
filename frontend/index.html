@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyWardrobe - Catania 2026</title>
+    <!-- Colleghiamo il nostro foglio di stile definitivo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- SCHERMATA DI BENVENUTO (OVERLAY) -->
+    <div id="welcome-overlay" class="overlay">
+        <div class="welcome-box">
+            <h1>MyWardrobe</h1>
+            <p>Configura il tuo assistente AI personalizzato.</p>
+            <form id="setup-form">
+                <input type="text" id="user-name" placeholder="Il tuo Nome" required>
+                <input type="text" id="user-city" placeholder="La tua Città (es. Catania)" required>
+                <button type="submit">Entra nel Guardaroba</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- CONTENUTO PRINCIPALE DELL'APP -->
+    <div class="container">
+        <header>
+            <h2 id="greeting" style="color: var(--primary-color); margin-top: -5px; margin-bottom: 10px; font-size: 1.2rem;"></h2>
+            <h1>MyWardrobe</h1>
+            <p>Valore Totale Armadio: <span id="total-value">0.00</span> €</p>
+            <div id="weather-widget">Meteo: Acquisizione dati...</div>
+        </header>
+
+        <!-- SEZIONE AI STYLIST (Tocco Extra per i Giudici) -->
+        <section class="ai-stylist-section">
+            <h2>Personal Stylist AI ✨</h2>
+            <p style="color: var(--text-muted); margin-bottom: 15px;">Lascia che l'Intelligenza Artificiale scelga l'outfit perfetto in base al meteo reale della tua città.</p>
+            <button id="ask-ai-btn">Cosa mi metto oggi?</button>
+            <div id="ai-suggestion"></div>
+        </section>
+
+        <!-- SEZIONE AGGIUNGI CAPO -->
+        <section class="add-item-section">
+            <h2>Aggiungi un nuovo capo</h2>
+            <form id="add-form">
+                <input type="text" id="name" placeholder="Nome (es. Dunk Low)" required>
+                <input type="text" id="brand" placeholder="Brand" required>
+                <input type="text" id="category" placeholder="Categoria (es. Scarpe, Felpe)" required>
+                <input type="text" id="color" placeholder="Colore" required>
+                <input type="number" id="price" placeholder="Prezzo (€)" step="0.01" required>
+                <select id="season" required>
+                    <option value="" disabled selected>Seleziona Stagione Ideale...</option>
+                    <option value="Tutte">Tutte le stagioni</option>
+                    <option value="Estate">Estate</option>
+                    <option value="Inverno">Inverno</option>
+                    <option value="Mezza Stagione">Mezza Stagione</option>
+                </select>
+                <input type="url" id="image_url" placeholder="URL Immagine (link)" required>
+                <button type="submit">Aggiungi all'armadio</button>
+            </form>
+        </section>
+
+        <!-- SEZIONE VETRINA (GALLERY) -->
+        <section class="gallery-section">
+            <h2>Il tuo Armadio</h2>
+            <div class="grid" id="wardrobe-grid">
+                <!-- Le carte dei vestiti appariranno qui tramite JavaScript -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Colleghiamo il nostro motore JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
